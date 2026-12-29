@@ -9,7 +9,11 @@ export const ui = {
       'Notes on systems, Zig, databases, distributed systems, formal verification and life in Galicia.',
     'nav.posts': 'posts',
     'nav.about': 'about',
+    'nav.uses': 'uses',
     'nav.rss': 'rss',
+    'uses.description': 'The hardware, software and tools I use every day.',
+    'uses.intro':
+      'The hardware, software and tools I use day to day. It’s a living list, inspired by uses.tech.',
     'home.intro':
       "Hi, I'm Santiago, a Colombian software engineer living in A Coruña. I write about systems programming, databases, distributed systems and whatever I'm tinkering with.",
     'home.latest': 'latest posts',
@@ -29,7 +33,11 @@ export const ui = {
       'Notas sobre sistemas, Zig, bases de datos, sistemas distribuidos, verificación formal y la vida en Galicia.',
     'nav.posts': 'posts',
     'nav.about': 'sobre mí',
+    'nav.uses': 'uses',
     'nav.rss': 'rss',
+    'uses.description': 'El hardware, software y herramientas que uso a diario.',
+    'uses.intro':
+      'El hardware, software y herramientas que uso en el día a día. Es una lista viva, inspirada en uses.tech.',
     'home.intro':
       'Hola, soy Santiago, ingeniero de software colombiano viviendo en A Coruña. Escribo sobre programación de sistemas, bases de datos, sistemas distribuidos y lo que sea que esté trasteando.',
     'home.latest': 'últimos posts',

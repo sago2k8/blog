@@ -16,6 +16,7 @@ const path = trim(Astro.url.pathname);
 const home = trim(localePath(lang, '/'));
 const links = [
   { href: localePath(lang, '/'), label: t('nav.posts') },
+  { href: localePath(lang, '/uses/'), label: t('nav.uses') },
   { href: localePath(lang, '/about/'), label: t('nav.about') },
 ];
 const isActive = (href: string) => {

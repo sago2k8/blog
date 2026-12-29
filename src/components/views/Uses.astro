@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { useTranslations, localePath, formatDate, type Lang } from '../../i18n/ui';
+import { uses, usesUpdated, text } from '../../data/uses';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === 'en' ? 'es' : 'en';
+---
+
+<Base lang={lang} title="uses" description={t('uses.description')} altPath={localePath(other, '/uses/')}>
+  <h1>uses</h1>
+  <p>{t('uses.intro')}</p>
+  <p class="muted updated">
+    {t('post.updated')} <time datetime={usesUpdated.toISOString()}>{formatDate(usesUpdated, lang)}</time>
+  </p>
+
+  {
+    uses.map((section) => (
+      <section>
+        <h2>{section.title[lang]}</h2>
+        <dl>
+          {section.items.map((item) => (
+            <div class="row">
+              <dt>{item.href ? <a href={item.href} rel="noopener">{item.name}</a> : item.name}</dt>
+              {item.note && <dd>{text(item.note, lang)}</dd>}
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .updated { font-size: 0.85rem; }
+  dl { margin: 0 0 1rem; }
+  .row { padding: 0.3rem 0; }
+  dt { font-weight: 700; }
+  dt::before { content: '- '; color: var(--muted); font-weight: 400; }
+  dt a { color: var(--fg); border-bottom: 1px dotted var(--accent); }
+  dt a:hover { color: var(--accent); text-decoration: none; }
+  dd { margin: 0 0 0 1.2rem; color: var(--muted); }
+</style>

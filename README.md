@@ -37,6 +37,7 @@ src/
   content/blog/{en,es}/  posts
   i18n/ui.ts             UI strings and locale helpers
   lib/                   post queries, shared route logic (paths, RSS)
+  data/uses.ts           /uses page content (bilingual)
   components/views/      shared page bodies (Home, PostView)
   pages/                 English routes
   pages/es/              Spanish routes
