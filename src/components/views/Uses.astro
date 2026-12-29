@@ -9,7 +9,7 @@ const t = useTranslations(lang);
 const other: Lang = lang === 'en' ? 'es' : 'en';
 ---
 
-<Base lang={lang} title="uses" description={t('uses.description')} altPath={localePath(other, '/uses/')}>
+<Base lang={lang} title="uses" description={t('uses.description')} altPath={localePath(other, '/uses/')} searchable>
   <h1>uses</h1>
   <p>{t('uses.intro')}</p>
   <p class="muted updated">
@@ -23,7 +23,10 @@ const other: Lang = lang === 'en' ? 'es' : 'en';
         <dl>
           {section.items.map((item) => (
             <div class="row">
-              <dt>{item.href ? <a href={item.href} rel="noopener">{item.name}</a> : item.name}</dt>
+              <dt>
+                {item.href ? <a href={item.href} rel="noopener">{item.name}</a> : item.name}
+                {item.note && <span class="sr-only">: </span>}
+              </dt>
               {item.note && <dd>{text(item.note, lang)}</dd>}
             </div>
           ))}

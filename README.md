@@ -8,10 +8,19 @@ light/dark toggle.
 
 ```sh
 bun install
-bun run dev       # http://localhost:4321
-bun run build     # static output in dist/
+bun run dev       # http://localhost:4321 (search index isn't available in dev)
+bun run build     # astro build + pagefind index → dist/
 bun run preview
+bun run check     # type-check
 ```
+
+## features
+
+- **Search**: [Pagefind](https://pagefind.app) indexes posts, about and uses after the build, with a separate index per language. The UI is at `/search/` (`/es/search/`), and pressing <kbd>/</kbd> anywhere opens it. Content is indexed if it's inside `data-pagefind-body`.
+- **OG images**: `src/pages/og/[...slug].png.ts` renders a terminal-style 1200×630 card for every post and one per language for the site (satori + resvg, at build time).
+- **Icons**: `favicon.ico` and `apple-touch-icon.png` are generated at build time from `src/lib/icon.ts`. `public/favicon.svg` uses the same mark.
+- **Heading anchors**: a Sätteri plugin (`src/markdown/heading-anchors.mjs`) turns the `##` prefix of each heading into its permalink.
+- **Prose**: styles for tables, footnotes, task lists, `<kbd>`, figures and images, reading time, and a print stylesheet.
 
 ## writing a post
 
