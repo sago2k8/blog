@@ -12,6 +12,7 @@ const other: Lang = lang === 'en' ? 'es' : 'en';
 ---
 
 <Base lang={lang} altPath={localePath(other, '/')}>
+  <h1 class="sr-only">{t('site.title')}</h1>
   <p class="intro">{t('home.intro')}</p>
   <h2>{t('home.latest')}</h2>
   {posts.length ? <PostList posts={posts} lang={lang} /> : <p class="muted">{t('home.empty')}</p>}

@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
 <footer>
   <span class="muted">© {year} {AUTHOR}</span>
   <span class="links">
-    {SOCIALS.map((s) => <a href={s.href} rel="me noopener" target="_blank">{s.label}</a>)}
+    {SOCIALS.map((s) => <a href={s.href} rel="me">{s.label}</a>)}
     <a href={localePath(lang, '/rss.xml')}>{t('nav.rss')}</a>
   </span>
 </footer>

@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui } from '../../i18n/ui';
+
+// Hosts serve a single /404.html for every language, so the page renders in
+// English and switches to Spanish on the client for /es/ paths.
+const es = {
+  title: ui.es['notfound.title'],
+  body: ui.es['notfound.body'],
+  home: ui.es['notfound.home'],
+  skip: ui.es['a11y.skip'],
+};
+---
+
+<Base lang="en" title="404">
+  <h1 id="nf-title">{ui.en['notfound.title']}</h1>
+  <pre><code>$ cd <span id="nf-path">…</span>
+cd: <span id="nf-body">{ui.en['notfound.body']}</span></code></pre>
+  <p><a id="nf-home" href="/">{ui.en['notfound.home']}</a></p>
+</Base>
+
+<script is:inline define:vars={{ es }}>
+  const $ = (id) => document.getElementById(id);
+  const path = location.pathname;
+  $('nf-path').textContent = decodeURI(path);
+  if (path === '/es' || path.startsWith('/es/')) {
+    document.documentElement.lang = 'es';
+    $('nf-title').textContent = es.title;
+    $('nf-body').textContent = es.body;
+    $('nf-home').textContent = es.home;
+    $('nf-home').href = '/es/';
+    document.querySelector('.skip-link').textContent = es.skip;
+  }
+</script>

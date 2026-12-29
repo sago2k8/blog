@@ -1,12 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import { useTranslations } from '../i18n/ui';
-const t = useTranslations('en');
+import NotFound from '../components/views/NotFound.astro';
 ---
 
-<Base lang="en" title="404">
-  <h1>{t('notfound.title')}</h1>
-  <pre><code>$ cd {Astro.url.pathname}
-cd: {t('notfound.body')}</code></pre>
-  <p><a href="/">{t('notfound.home')}</a></p>
-</Base>
+<NotFound lang="en" />

@@ -30,7 +30,7 @@
 
 html {
   font-family: var(--font);
-  font-size: 15px;
+  font-size: 93.75%; /* 15px at the default 16px, but respects user font-size settings */
   line-height: 1.7;
   background: var(--bg);
   color: var(--fg);
@@ -59,6 +59,49 @@ a:hover {
   text-underline-offset: 3px;
 }
 
+/* Links in running text need a non-colour cue (WCAG 1.4.1). */
+main :is(p, li, dd, blockquote, td) a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+main :is(p, li, dd, blockquote, td) a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--accent);
+  color: var(--bg);
+  z-index: 10;
+}
+.skip-link:focus {
+  top: 1rem;
+  text-decoration: none;
+}
+
 h1,
 h2,
 h3,
@@ -70,9 +113,10 @@ h4 {
 h1 { font-size: 1.5rem; }
 h2 { font-size: 1.15rem; }
 h3 { font-size: 1.05rem; }
-h1::before { content: '# '; color: var(--muted); }
-h2::before { content: '## '; color: var(--muted); }
-h3::before { content: '### '; color: var(--muted); }
+/* Decorative markdown prefixes; the "/ ''" alt text keeps screen readers quiet. */
+h1::before { content: '# ' / ''; color: var(--muted); }
+h2::before { content: '## ' / ''; color: var(--muted); }
+h3::before { content: '### ' / ''; color: var(--muted); }
 
 p, ul, ol { margin: 0 0 1rem; }
 ul { padding-left: 1.25rem; }
@@ -103,11 +147,13 @@ pre {
 }
 pre code { background: none; padding: 0; }
 
-/* Shiki dual themes: light is the default, switch to the dark tokens in dark mode. */
+/* Shiki dual themes: keep the site's code background, swap token colours in dark mode. */
+.astro-code {
+  background-color: var(--code-bg) !important;
+}
 :root[data-theme='dark'] .astro-code,
 :root[data-theme='dark'] .astro-code span {
   color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
 }
 
 blockquote {
