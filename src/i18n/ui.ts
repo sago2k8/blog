@@ -4,7 +4,7 @@ export const defaultLang: Lang = 'en';
 
 export const ui = {
   en: {
-    'site.title': 'sago2k8',
+    'site.title': 'Santiago Jimenez Giraldo',
     'site.description':
       'Notes on systems, Zig, databases, distributed systems, formal verification and life in Galicia.',
     'nav.posts': 'posts',
@@ -15,7 +15,7 @@ export const ui = {
     'uses.intro':
       'The hardware, software and tools I use day to day. It’s a living list, inspired by uses.tech.',
     'home.intro':
-      "Hi, I'm Santiago, a Colombian software engineer living in A Coruña. I write about systems programming, databases, distributed systems and whatever I'm tinkering with.",
+      "Hi, I'm Santiago Jimenez Giraldo, a Colombian software builder living in A Coruña. I write about systems programming, databases, distributed systems and whatever I'm tinkering with.",
     'home.latest': 'latest posts',
     'home.empty': 'Nothing here yet.',
     'post.published': 'published',
@@ -39,7 +39,7 @@ export const ui = {
     'notfound.home': 'cd ~',
   },
   es: {
-    'site.title': 'sago2k8',
+    'site.title': 'Santiago Jimenez Giraldo',
     'site.description':
       'Notas sobre sistemas, Zig, bases de datos, sistemas distribuidos, verificación formal y la vida en Galicia.',
     'nav.posts': 'posts',
@@ -50,7 +50,7 @@ export const ui = {
     'uses.intro':
       'El hardware, software y herramientas que uso en el día a día. Es una lista viva, inspirada en uses.tech.',
     'home.intro':
-      'Hola, soy Santiago, ingeniero de software colombiano viviendo en A Coruña. Escribo sobre programación de sistemas, bases de datos, sistemas distribuidos y lo que sea que esté trasteando.',
+      'Hola, soy Santiago Jimenez Giraldo, colombiano viviendo en A Coruña. Construyo software y escribo sobre programación de sistemas, bases de datos, sistemas distribuidos y lo que sea que esté trasteando.',
     'home.latest': 'últimos posts',
     'home.empty': 'Todavía no hay nada aquí.',
     'post.published': 'publicado',

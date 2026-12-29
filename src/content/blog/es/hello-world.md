@@ -8,7 +8,8 @@ tags: ['meta']
 El primer programa de cualquier programador imprime `hello, world`, así que también parece la
 forma correcta de empezar un blog.
 
-Soy Santiago, ingeniero de software colombiano viviendo en A Coruña. Trabajo en ClickHouse. El
+Soy Santiago Jimenez Giraldo, colombiano viviendo en A Coruña, y construyo software. Trabajo en
+ClickHouse. El
 resto del tiempo suelo estar leyendo algún RFC, peleando con una derivación de Nix o mirando el
 parte de olas.
 

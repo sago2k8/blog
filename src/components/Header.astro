@@ -1,6 +1,6 @@
 ---
 import { useTranslations, localePath, languages, type Lang } from '../i18n/ui';
-import { HANDLE } from '../consts';
+import { AUTHOR } from '../consts';
 
 interface Props {
   lang: Lang;
@@ -29,8 +29,8 @@ const isActive = (href: string) => {
 ---
 
 <header>
-  <a class="prompt" href={localePath(lang, '/')} aria-label={`${HANDLE}: home`}>
-    <span class="user">{HANDLE}</span><span class="muted">@</span><span class="host">coruña</span><span class="muted">:~$</span><span class="cursor" aria-hidden="true"></span>
+  <a class="prompt" href={localePath(lang, '/')}>
+    <span class="sign" aria-hidden="true">~$</span> <span class="name">{AUTHOR}</span><span class="cursor" aria-hidden="true"></span>
   </a>
   <nav aria-label={lang === 'es' ? 'principal' : 'main'}>
     {
@@ -87,8 +87,7 @@ const isActive = (href: string) => {
     font-weight: 700;
   }
   .prompt:hover { text-decoration: none; }
-  .user { color: var(--accent-2); }
-  .host { color: var(--accent); }
+  .sign { color: var(--accent); }
   nav {
     display: flex;
     flex-wrap: wrap;

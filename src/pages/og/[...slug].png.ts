@@ -14,8 +14,9 @@ export const getStaticPaths = (async () => {
       props: {
         card: {
           command: 'whoami',
-          title: 'sago2k8',
+          title: 'Santiago Jimenez Giraldo',
           description: ui[lang]['site.description'],
+          byline: lang === 'es' ? 'construyo software' : 'software builder',
           footer: 'A Coruña, Galicia',
         },
       },

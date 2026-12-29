@@ -39,6 +39,8 @@ export interface OgCard {
   description: string;
   /** Bottom-right line, e.g. date and reading time. */
   footer?: string;
+  /** Bottom-left line; defaults to the author's name. */
+  byline?: string;
 }
 
 /** Render a terminal-style 1200×630 Open Graph card to PNG. */
@@ -65,11 +67,8 @@ export async function renderOgImage(card: OgCard): Promise<Buffer> {
     h(
       'div',
       { display: 'flex', fontSize: 28, fontWeight: 700 },
-      h('span', { color: C.accent2 }, 'sago2k8'),
-      h('span', { color: C.muted }, '@'),
-      h('span', { color: C.accent }, 'coruña'),
-      h('span', { color: C.muted }, ':~$ '),
-      h('span', { color: C.fg, fontWeight: 400, marginLeft: 12 }, card.command),
+      h('span', { color: C.accent }, '~$'),
+      h('span', { color: C.fg, fontWeight: 400, marginLeft: 18 }, card.command),
     ),
     // title + description
     h(
@@ -98,7 +97,7 @@ export async function renderOgImage(card: OgCard): Promise<Buffer> {
         borderTop: `2px dashed ${C.border}`,
         paddingTop: 24,
       },
-      h('span', {}, 'Santiago Jimenez Giraldo'),
+      h('span', {}, card.byline ?? 'Santiago Jimenez Giraldo'),
       h('span', {}, card.footer ?? ''),
     ),
   );

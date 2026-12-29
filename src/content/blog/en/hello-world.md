@@ -8,7 +8,7 @@ tags: ['meta']
 Every programmer's first program prints `hello, world`, so it seems like the right way to start
 a blog too.
 
-I'm Santiago, a Colombian software engineer living in A Coruña. I work at ClickHouse. The rest
+I'm Santiago Jimenez Giraldo, a Colombian software builder living in A Coruña. I work at ClickHouse. The rest
 of the time I'm usually reading an RFC, fighting with a Nix derivation, or checking the surf
 forecast.
 
