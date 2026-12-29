@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { useTranslations, formatDate, localePath, type Lang } from '../../i18n/ui';
+import type { Post } from '../../lib/posts';
+
+interface Props {
+  post: Post;
+  lang: Lang;
+  /** Path to the translated version of this post, if one exists. */
+  translationPath?: string;
+}
+const { post, lang, translationPath } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, tags } = post.data;
+---
+
+<Base lang={lang} title={title} description={description} altPath={translationPath}>
+  <article>
+    <a href={localePath(lang, '/')} class="back muted">{t('post.back')}</a>
+    <h1>{title}</h1>
+    <p class="meta muted">
+      {t('post.published')} <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
+      {updatedDate && <> · {t('post.updated')} <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate, lang)}</time></>}
+      {tags.length > 0 && <> · {tags.map((tag) => <span class="tag">#{tag}</span>)}</>}
+      {translationPath && <> · <a href={translationPath}>{t('post.translation')}</a></>}
+    </p>
+    <hr />
+    <Content />
+  </article>
+</Base>
+
+<style>
+  .back { font-size: 0.85rem; }
+  h1 { margin-top: 1rem; }
+  .meta { font-size: 0.85rem; }
+  .tag { color: var(--accent-2); }
+  .tag + .tag { margin-left: 0.5rem; }
+</style>

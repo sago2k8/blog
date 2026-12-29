@@ -1,0 +1,86 @@
+---
+import { useTranslations, localePath, languages, type Lang } from '../i18n/ui';
+import { HANDLE } from '../consts';
+
+interface Props {
+  lang: Lang;
+  altPath?: string;
+}
+const { lang, altPath } = Astro.props;
+const t = useTranslations(lang);
+const otherLang: Lang = lang === 'en' ? 'es' : 'en';
+const switchHref = altPath ?? localePath(otherLang, '/');
+
+const trim = (p: string) => p.replace(/\/$/, '') || '/';
+const path = trim(Astro.url.pathname);
+const home = trim(localePath(lang, '/'));
+const links = [
+  { href: localePath(lang, '/'), label: t('nav.posts') },
+  { href: localePath(lang, '/about/'), label: t('nav.about') },
+];
+const isActive = (href: string) => {
+  const h = trim(href);
+  // "posts" is active on the home page and on any post page.
+  if (h === home) return path === home || path.startsWith(trim(localePath(lang, '/posts/')));
+  return path.startsWith(h);
+};
+---
+
+<header>
+  <a class="prompt" href={localePath(lang, '/')}>
+    <span class="user">{HANDLE}</span><span class="muted">@</span><span class="host">coruña</span><span class="muted">:~$</span><span class="cursor" aria-hidden="true"></span>
+  </a>
+  <nav>
+    {links.map((l) => <a href={l.href} class:list={{ active: isActive(l.href) }}>{l.label}</a>)}
+    <a href={switchHref} hreflang={otherLang} lang={otherLang} title={languages[otherLang]}>[{otherLang}]</a>
+    <button id="theme-toggle" type="button" aria-label={t('theme.toggle')} title={t('theme.toggle')}>◐</button>
+  </nav>
+</header>
+
+<script>
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+</script>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .prompt {
+    color: var(--fg);
+    font-weight: 700;
+  }
+  .prompt:hover { text-decoration: none; }
+  .user { color: var(--accent-2); }
+  .host { color: var(--accent); }
+  nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  nav a { color: var(--muted); }
+  nav a.active,
+  nav a:hover { color: var(--fg); text-decoration: none; }
+  nav a.active::before { content: '> '; color: var(--accent); }
+  button {
+    font: inherit;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 0 0.45rem;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+</style>

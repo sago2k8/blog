@@ -1,0 +1,42 @@
+---
+import { formatDate, localePath, type Lang } from '../i18n/ui';
+import { slugOf, type Post } from '../lib/posts';
+
+interface Props { posts: Post[]; lang: Lang }
+const { posts, lang } = Astro.props;
+---
+
+<ul class="posts">
+  {
+    posts.map((post) => (
+      <li>
+        <time datetime={post.data.pubDate.toISOString()} class="muted">
+          {formatDate(post.data.pubDate, lang)}
+        </time>
+        <a href={localePath(lang, `/posts/${slugOf(post)}/`)}>{post.data.title}</a>
+        {post.data.draft && <span class="draft">[draft]</span>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .posts {
+    list-style: none;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0.2rem 0;
+  }
+  time {
+    flex-shrink: 0;
+    min-width: 7.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .draft { color: var(--accent); font-size: 0.85em; }
+  @media (max-width: 480px) {
+    li { flex-direction: column; gap: 0; padding: 0.5rem 0; }
+  }
+</style>

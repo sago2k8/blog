@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../PostList.astro';
+import { useTranslations, localePath, type Lang } from '../../i18n/ui';
+import { getPosts } from '../../lib/posts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const posts = await getPosts(lang);
+const other: Lang = lang === 'en' ? 'es' : 'en';
+---
+
+<Base lang={lang} altPath={localePath(other, '/')}>
+  <p class="intro">{t('home.intro')}</p>
+  <h2>{t('home.latest')}</h2>
+  {posts.length ? <PostList posts={posts} lang={lang} /> : <p class="muted">{t('home.empty')}</p>}
+</Base>

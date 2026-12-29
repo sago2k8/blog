@@ -1,0 +1,67 @@
+export const languages = { en: 'English', es: 'Español' } as const;
+export type Lang = keyof typeof languages;
+export const defaultLang: Lang = 'en';
+
+export const ui = {
+  en: {
+    'site.title': 'sago2k8',
+    'site.description':
+      'Notes on systems, Zig, databases, distributed systems, formal verification and life in Galicia.',
+    'nav.posts': 'posts',
+    'nav.about': 'about',
+    'nav.rss': 'rss',
+    'home.intro':
+      "Hi, I'm Santiago, a Colombian software engineer living in A Coruña. I write about systems programming, databases, distributed systems and whatever I'm tinkering with.",
+    'home.latest': 'latest posts',
+    'home.empty': 'Nothing here yet.',
+    'post.published': 'published',
+    'post.updated': 'updated',
+    'post.back': 'cd ..',
+    'post.translation': 'leer en español',
+    'theme.toggle': 'toggle theme',
+    'notfound.title': '404: not found',
+    'notfound.body': 'No such file or directory',
+    'notfound.home': 'cd ~',
+  },
+  es: {
+    'site.title': 'sago2k8',
+    'site.description':
+      'Notas sobre sistemas, Zig, bases de datos, sistemas distribuidos, verificación formal y la vida en Galicia.',
+    'nav.posts': 'posts',
+    'nav.about': 'sobre mí',
+    'nav.rss': 'rss',
+    'home.intro':
+      'Hola, soy Santiago, ingeniero de software colombiano viviendo en A Coruña. Escribo sobre programación de sistemas, bases de datos, sistemas distribuidos y lo que sea que esté trasteando.',
+    'home.latest': 'últimos posts',
+    'home.empty': 'Todavía no hay nada aquí.',
+    'post.published': 'publicado',
+    'post.updated': 'actualizado',
+    'post.back': 'cd ..',
+    'post.translation': 'read in English',
+    'theme.toggle': 'cambiar tema',
+    'notfound.title': '404: no encontrado',
+    'notfound.body': 'No existe el archivo o el directorio',
+    'notfound.home': 'cd ~',
+  },
+} as const;
+
+export type UIKey = keyof (typeof ui)['en'];
+
+export function useTranslations(lang: Lang) {
+  return (key: UIKey) => ui[lang][key] ?? ui[defaultLang][key];
+}
+
+/** Prefix a path with the locale (the default locale has no prefix). */
+export function localePath(lang: Lang, path = '/') {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  return lang === defaultLang ? clean : `/${lang}${clean}`;
+}
+
+export function formatDate(date: Date, lang: Lang) {
+  return date.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', {
+    year: 'numeric',
+    month: 'short',
+    day: '2-digit',
+    timeZone: 'UTC',
+  });
+}

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { SOCIALS } from '../consts';
+---
+
+<Base lang="en" title="about" altPath="/es/about/">
+  <h1>about</h1>
+  <p>
+    I'm <strong>Santiago Jimenez Giraldo</strong>, a software engineer from Colombia living in
+    A Coruña, Galicia. I work at <a href="https://clickhouse.com">ClickHouse</a>. Before that I
+    was at <a href="https://redpanda.com">Redpanda</a>.
+  </p>
+
+  <h2>things I think about</h2>
+  <ul>
+    <li><strong>systems programming</strong>: Zig, Go and Rust, allocation-free designs, protocols written from the RFCs</li>
+    <li><strong>databases &amp; streaming</strong>: analytical databases, Kafka-compatible logs</li>
+    <li><strong>distributed systems</strong>, and how to convince myself they actually work</li>
+    <li><strong>formal verification</strong>: bounded model checking (CBMC), TLA+, Lean</li>
+    <li><strong>AI agents &amp; tooling</strong>: harnesses, sandboxes, making agents useful for real engineering</li>
+    <li><strong>my setup</strong>: Nix / home-manager, Neovim, Linux</li>
+    <li><strong>life</strong>: surf, the Atlantic and Galicia</li>
+  </ul>
+
+  <h2>elsewhere</h2>
+  <ul>
+    {SOCIALS.map((s) => <li><a href={s.href} rel="me noopener">{s.label}</a></li>)}
+  </ul>
+</Base>
